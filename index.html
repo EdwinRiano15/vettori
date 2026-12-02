@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Vettori | Joyería en oro laminado y oro 18K</title>
-  <meta name="description" content="Vettori, joyería en Ibagué. Pulseras en oro laminado, colección exclusiva en oro 18K y combo para emprendedores.">
+  <meta name="description" content="Vettori, joyería en Ibagué. Pulseras en oro laminado, alta joyería en oro 18K y combo para emprendedores.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/styles.css?v=7">
   <noscript><style>.intro{display:none}</style></noscript>
 </head>
 <body>
@@ -24,69 +24,7 @@
       <button type="button" id="intro-skip">Entrar a la tienda</button>
     </div>
   </div>
-  <script>
-    (function () {
-      var intro = document.getElementById('intro');
-      var v = document.getElementById('intro-video');
-      var SRC_PC = 'videos/intro.mp4';              // video para computador (horizontal)
-      var SRC_MOVIL = 'videos/videosintro-movil.mp4';    // video para celular (vertical)
-      var esMovil = window.matchMedia('(max-width: 720px), (max-aspect-ratio: 1/1)').matches;
-      var MAX = 0;   // segundos máximos de la intro (0 = el video completo; por ejemplo 8 para cortarla a los 8 s)
-      var seen = false;
-      try { seen = sessionStorage.getItem('vettoriIntro') === '1'; } catch (e) {}
-      if (seen && location.search.indexOf('intro') === -1) { intro.remove(); return; }
-
-      document.body.classList.add('intro-open');
-
-      function done() {
-        if (!intro) return;
-        var box = intro; intro = null;
-        box.classList.add('out');
-        document.body.classList.remove('intro-open');
-        try { sessionStorage.setItem('vettoriIntro', '1'); } catch (e) {}
-        try { v.pause(); } catch (e) {}
-        window.scrollTo(0, 0);                                   // la tienda empieza desde arriba
-        setTimeout(function () { box.remove(); }, 800);
-      }
-
-      // Si algo falla, la intro se omite y deja el motivo en la consola (F12)
-      function skip(why) { try { console.warn('Intro omitida: ' + why); } catch (e) {} done(); }
-      v.addEventListener('ended', done);                                   // termina el video
-      v.addEventListener('timeupdate', function () {                        // seguros por si "ended" no se dispara
-        if (v.duration && v.duration - v.currentTime < 0.3) done();
-        if (MAX && v.currentTime >= MAX) done();
-      });
-      v.addEventListener('loadedmetadata', function () {
-        var secs = (MAX && MAX < v.duration) ? MAX : v.duration;
-        if (secs && isFinite(secs)) setTimeout(done, secs * 1000 + 1500);
-      });
-      var usoRespaldo = false;
-      v.addEventListener('error', function () {
-        if (esMovil && !usoRespaldo) {                                     // si falta el video de celular, usa el de computador
-          usoRespaldo = true; v.classList.add('fit'); v.src = SRC_PC; v.play().catch(function () {});
-          return;
-        }
-        skip('no se encontro el video o su formato no es compatible (codigo ' + (v.error ? v.error.code : '?') + ')');
-      });
-      document.getElementById('intro-skip').addEventListener('click', done);
-      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') done(); });
-
-      var snd = document.getElementById('intro-sound');
-      snd.addEventListener('click', function () { v.muted = false; v.play(); snd.hidden = true; });
-
-      v.src = esMovil ? SRC_MOVIL : SRC_PC;                                // elige el video según el dispositivo
-      var p = v.play();
-      if (p && p.catch) p.catch(function () {                              // autoplay bloqueado: botón para iniciar
-        if (!intro) return;
-        var go = document.createElement('button');
-        go.type = 'button'; go.className = 'intro-play'; go.textContent = 'Ver intro';
-        go.addEventListener('click', function () { go.remove(); v.muted = false; v.play(); snd.hidden = true; });
-        intro.appendChild(go);
-      });
-      setTimeout(function () { if (intro && v.readyState < 2) skip('tardo mas de 10 segundos en cargar'); }, 10000);
-    })();
-  </script>
-
+  <script src="js/intro.js"></script>
 
   <!-- ============ 1. BARRA DE AVISO ============ -->
   <div class="topbar">
@@ -103,6 +41,7 @@
       <nav class="nav" aria-label="Navegación principal">
         <a href="#inicio">Inicio</a>
         <a href="#catalogo">Colección</a>
+        <a href="#catalogo-completo">Catálogo</a>
         <a href="#oro-18k">Oro 18K</a>
         <a href="#trabaja-con-nosotros">Trabaja con Nosotros</a>
         <a href="#contacto">Contacto</a>
@@ -114,24 +53,24 @@
 
   <main>
 
-    <!-- ============ 3. HERO: CARRUSEL DE 3 PORTADAS ============ -->
+    <!-- ============ 3. HERO: CARRUSEL DE 3 PORTADAS (las flechas las agrega js/main.js) ============ -->
     <section class="hero" id="inicio" aria-label="Portadas">
       <div class="hero-track">
 
         <article class="slide">
-  <div class="media" data-ph="images/bannerportada1.jpg">
-    <img src="images/bannerportada1.jpg" alt="Pulsera Vettori en oro laminado">
-  </div>
-  <div class="container">
-    <div class="slide-copy">
-      <h1>La elegancia del oro que se lleva en la muñeca</h1>
-      <a href="#catalogo" class="btn btn-solid">Ver Catálogo</a>
-    </div>
-  </div>
-</article>
+          <div class="media" data-ph="images/portada/bannerportada1.jpg">
+            <img src="images/portada/bannerportada1.jpg" alt="Pulsera Vettori en oro laminado">
+          </div>
+          <div class="container">
+            <div class="slide-copy">
+              <h1>La elegancia del oro que se lleva en la muñeca</h1>
+              <a href="#catalogo-completo" data-cat-go="all" class="btn btn-solid">Ver Catálogo</a>
+            </div>
+          </div>
+        </article>
 
         <article class="slide">
-          <div class="media" data-ph="images/hero-2.jpg"><img src="images/hero-2.jpg" alt="Pulseras de oro laminado con balines" onerror="this.style.display='none'"></div>
+          <div class="media" data-ph="images/portada/hero-2.jpg"><img src="images/portada/hero-2.jpg" alt="Pulseras de oro laminado con balines" onerror="this.style.display='none'"></div>
           <div class="container"><div class="slide-copy">
             <h2>Pulseras en oro laminado</h2>
             <p>Balines #5 y #4, desde $115.000 COP.</p>
@@ -140,9 +79,10 @@
         </article>
 
         <article class="slide">
-          <div class="media" data-ph="images/hero-3.jpg"><img src="images/hero-3.jpg" alt="Colección exclusiva en oro 18K" onerror="this.style.display='none'"></div>
+          <div class="media" data-ph="images/portada/hero-3.jpg"><img src="images/portada/hero-3.jpg" alt="Alta Joyería en Oro 18K" onerror="this.style.display='none'"></div>
           <div class="container"><div class="slide-copy">
-            <h2>Colección Exclusiva Oro 18K</h2>
+            <!-- NOMBRE EDITABLE (opciones: "Alta Joyería en Oro 18K" o "Selección Oro 18K") -->
+            <h2>Alta Joyería en Oro 18K</h2>
             <p>Piezas de alta gama, modelos disponibles bajo consulta.</p>
             <a href="#oro-18k" class="btn btn-solid">Conocer la colección</a>
           </div></div>
@@ -171,10 +111,10 @@
 
           <!-- Producto 1 · Para más fotos, copia una línea <img> dentro de .slider -->
           <article class="card" data-cat="pulseras">
-            <div class="media" data-ph="images/oro-laminado-10balines-numero5.png">
+            <div class="media" data-ph="images/productos/pulsera-oro-laminado-balin-5.jpg">
               <div class="slider">
-                <img src="images/oro-laminado-10balines-numero5.png" alt="Pulsera de Oro Laminado con 10 balines número 5" onerror="this.remove()">
-                <img src="images/variaspulseras5.jpeg" alt="Varias pulseras de oro laminado con balines número 5" onerror="this.remove()">
+                <img src="images/productos/pulsera-oro-laminado-balin-5.jpg" alt="Pulsera de Oro Laminado con 10 balines número 5" onerror="this.remove()">
+                <img src="images/productos/pulseras-oro-laminado-varias-balin-5.jpg" alt="Varias pulseras de oro laminado con balines número 5" onerror="this.remove()">
               </div>
             </div>
             <div class="card-body">
@@ -188,9 +128,9 @@
 
           <!-- Producto 2 -->
           <article class="card" data-cat="pulseras">
-            <div class="media" data-ph="images/pulsera-balin-4.jpg">
+            <div class="media" data-ph="images/productos/pulsera-oro-laminado-balin-4.jpg">
               <div class="slider">
-                <img src="images/pulsera-balin-4.jpg" alt="Pulsera de Oro Laminado con 10 balines número 4" onerror="this.remove()">
+                <img src="images/productos/pulsera-oro-laminado-balin-4.jpg" alt="Pulsera de Oro Laminado con 10 balines número 4" onerror="this.remove()">
               </div>
             </div>
             <div class="card-body">
@@ -204,25 +144,28 @@
 
           <!-- Producto 3 · Oro 18K -->
           <article class="card" data-cat="oro18k">
-            <div class="media" data-ph="images/oro-18k-1.jpg">
+            <div class="media" data-ph="images/oro18k/oro-18k-1.jpg">
               <div class="slider">
-                <img src="images/oro-18k-1.jpg" alt="Joya exclusiva en oro 18K" onerror="this.remove()">
+                <img src="images/oro18k/oro-18k-1.jpg" alt="Joya exclusiva en oro 18K" onerror="this.remove()">
+                <img src="images/oro18k/oro-18k-2.jpg" alt="Pulsera en oro 18K con dije" onerror="this.remove()">
               </div>
             </div>
             <div class="card-body">
-              <h3>Colección Exclusiva</h3>
+              <h3>Alta Joyería en Oro 18K</h3>
               <p class="card-sub">Oro 18K</p>
               <p class="price price-note">Precio bajo consulta</p>
               <a class="btn btn-line btn-block" target="_blank" rel="noopener"
-                 href="https://api.whatsapp.com/send?phone=573184410769&text=Hola%20Vettori%2C%20quiero%20informaci%C3%B3n%20sobre%20la%20Colecci%C3%B3n%20Exclusiva%20Oro%2018K">Solicitar Información</a>
+                 href="https://api.whatsapp.com/send?phone=573184410769&text=Hola%20Vettori%2C%20quiero%20informaci%C3%B3n%20sobre%20Alta%20Joyer%C3%ADa%20en%20Oro%2018K">Solicitar Información</a>
             </div>
           </article>
 
-          <!-- Producto 4 · Combo -->
+          <!-- Producto 4 · Combo (el mensaje de WhatsApp decía $66.000; lo corregí a $88.000 para que coincida con el precio) -->
           <article class="card" data-cat="emprendedores">
-            <div class="media" data-ph="images/combo-emprendedor.jpg">
+            <div class="media" data-ph="images/productos/combo-emprendedor-1.jpg">
               <div class="slider">
-                <img src="images/combo-emprendedor.jpg" alt="Combo Emprendedor con 10 pulseras de diferentes diseños" onerror="this.remove()">
+                <img src="images/productos/combo-emprendedor-1.jpg" alt="Combo Emprendedor con 10 pulseras de diferentes diseños" onerror="this.remove()">
+                <img src="images/productos/combo-emprendedor-2.jpg" alt="Pulseras del Combo Emprendedor en varios colores" onerror="this.remove()">
+                <img src="images/productos/combo-emprendedor-3.jpg" alt="Pulseras del Combo Emprendedor en tarjeta" onerror="this.remove()">
               </div>
             </div>
             <div class="card-body">
@@ -230,11 +173,12 @@
               <p class="card-sub">10 pulseras, diseños diferentes</p>
               <p class="price">$88.000 <span>COP</span></p>
               <a class="btn btn-solid btn-block" target="_blank" rel="noopener"
-                 href="https://api.whatsapp.com/send?phone=573184410769&text=Hola%20Vettori%2C%20estoy%20interesado%2Fa%20en%20adquirir%20el%20Combo%20Emprendedor%20de%2010%20pulseras%20por%20%2466.000%20COP">Adquirir ahora</a>
+                 href="https://api.whatsapp.com/send?phone=573184410769&text=Hola%20Vettori%2C%20estoy%20interesado%2Fa%20en%20adquirir%20el%20Combo%20Emprendedor%20de%2010%20pulseras%20por%20%2488.000%20COP">Adquirir ahora</a>
             </div>
           </article>
 
         </div>
+        <p class="section-foot"><a class="btn btn-line" href="#catalogo-completo" data-cat-go="all">Ver el catálogo completo</a></p>
       </div>
     </section>
 
@@ -244,29 +188,54 @@
         <header class="section-head"><h2>Compra por categoría</h2></header>
         <div class="tiles">
           <a class="tile" href="#catalogo" data-go="pulseras">
-            <div class="media" data-ph="images/oro-laminado-10balines-numero5.png"><img src="images/oro-laminado-10balines-numero5.png" alt="" onerror="this.style.display='none'"></div>
+            <div class="media" data-ph="images/productos/pulsera-oro-laminado-balin-5.jpg"><img src="images/productos/pulsera-oro-laminado-balin-5.jpg" alt="" onerror="this.style.display='none'"></div>
             <span class="tile-label"><strong>Pulseras</strong><small>Oro laminado, desde $115.000 COP</small></span>
           </a>
           <a class="tile" href="#catalogo" data-go="oro18k">
-            <div class="media" data-ph="images/oro-18k-1.jpg"><img src="images/oro-18k-1.jpg" alt="" onerror="this.style.display='none'"></div>
-            <span class="tile-label"><strong>Oro 18K</strong><small>Colección exclusiva</small></span>
+            <div class="media" data-ph="images/oro18k/oro-18k-1.jpg"><img src="images/oro18k/oro-18k-1.jpg" alt="" onerror="this.style.display='none'"></div>
+            <span class="tile-label"><strong>Oro 18K</strong><small>Alta joyería</small></span>
           </a>
           <a class="tile" href="#catalogo" data-go="emprendedores">
-            <div class="media" data-ph="images/combo-emprendedor.jpg"><img src="images/combo-emprendedor.jpg" alt="" onerror="this.style.display='none'"></div>
+            <div class="media" data-ph="images/productos/combo-emprendedor-1.jpg"><img src="images/productos/combo-emprendedor-1.jpg" alt="" onerror="this.style.display='none'"></div>
             <span class="tile-label"><strong>Emprendedores</strong><small>Combo desde $88.000 COP</small></span>
           </a>
         </div>
       </div>
     </section>
 
-    <!-- ============ 6. BANNER ORO 18K ============ -->
+    <!-- ============ 5B. PERSONALIZA TU PULSERA (un solo simulador) ============
+         Se arma con js/simulador.js · Límites: balín #5 = 30, #4 = 40, #3 = 60
+         El material (oro laminado u oro 18K) se pregunta en el mensaje de WhatsApp -->
+    <section class="section" id="personaliza">
+      <div class="container"><div class="sim"></div></div>
+    </section>
+
+    <!-- ============ 5C. CATÁLOGO COMPLETO (se arma solo con js/catalogo.js) ============ -->
+    <section class="section section-ivory" id="catalogo-completo">
+      <div class="container">
+        <header class="section-head">
+          <h2>Catálogo completo</h2>
+          <p>Elige una categoría o busca por nombre. Toca una foto para verla en grande y escríbenos para pedir.</p>
+        </header>
+        <div class="cat-tools">
+          <div class="cat-tabs" id="cat-tabs" role="tablist" aria-label="Categorías del catálogo"></div>
+          <input class="cat-search" id="cat-q" type="search" placeholder="Buscar: medalla, negro, neopreno, cubano..." aria-label="Buscar en el catálogo">
+        </div>
+        <div class="cat-grid" id="cat-grid"></div>
+        <p class="cat-empty" id="cat-empty" hidden>No encontramos ese modelo. Escríbenos y lo buscamos por ti.</p>
+        <noscript><p>Activa JavaScript para ver el catálogo.</p></noscript>
+      </div>
+    </section>
+
+    <!-- ============ 6. ORO 18K (imagen en cuadro pequeño, estilos en css/styles.css, sección 13) ============ -->
     <section class="banner" id="oro-18k">
-      <div class="media" data-ph="images/oro-18k-banner.jpg"><img src="images/oro-18k-banner.jpg" alt="Colección exclusiva en oro 18K" onerror="this.style.display='none'"></div>
+      <div class="media" data-ph="images/oro18k/oro-18k-banner.jpg"><img src="images/oro18k/oro-18k-banner.jpg" alt="Alta Joyería en Oro 18K" onerror="this.style.display='none'"></div>
       <div class="container"><div class="banner-copy">
-        <h2>Colección Exclusiva Oro 18K</h2>
+        <!-- NOMBRE EDITABLE: cambia solo este título (otra opción: "Selección Oro 18K") -->
+        <h2>Alta Joyería en Oro 18K</h2>
         <p>Piezas de alta gama en oro de 18 quilates, para ocasiones que merecen quedarse en la memoria. Cuéntanos qué buscas y te mostramos los modelos disponibles.</p>
         <a class="btn btn-solid" target="_blank" rel="noopener"
-           href="https://api.whatsapp.com/send?phone=573184410769&text=Hola%20Vettori%2C%20quiero%20informaci%C3%B3n%20sobre%20la%20Colecci%C3%B3n%20Exclusiva%20Oro%2018K">Solicitar Información</a>
+           href="https://api.whatsapp.com/send?phone=573184410769&text=Hola%20Vettori%2C%20quiero%20informaci%C3%B3n%20sobre%20Alta%20Joyer%C3%ADa%20en%20Oro%2018K">Solicitar Información</a>
       </div></div>
     </section>
 
@@ -287,7 +256,7 @@
         <p>Revende joyería que ya gusta. El Combo Emprendedor incluye 10 pulseras de diferentes diseños para que empieces con variedad desde el primer día.</p>
         <p class="price">88.000 <span>COP</span></p>
         <a class="btn btn-solid" target="_blank" rel="noopener"
-           href="https://api.whatsapp.com/send?phone=573184410769&text=Hola%20Vettori%2C%20estoy%20interesado%2Fa%20en%20adquirir%20el%20Combo%20Emprendedor%20de%2010%20pulseras%20por%20%2466.000%20COP">Solicitar Información</a>
+           href="https://api.whatsapp.com/send?phone=573184410769&text=Hola%20Vettori%2C%20estoy%20interesado%2Fa%20en%20adquirir%20el%20Combo%20Emprendedor%20de%2010%20pulseras%20por%20%2488.000%20COP">Solicitar Información</a>
       </div>
     </section>
 
@@ -306,6 +275,7 @@
           <ul class="social">
             <li><a href="#catalogo">Colección</a></li>
             <li><a href="#oro-18k">Oro 18K</a></li>
+            <li><a href="#catalogo-completo">Catálogo completo</a></li>
             <li><a href="#trabaja-con-nosotros">Trabaja con nosotros</a></li>
           </ul>
         </div>
@@ -336,77 +306,15 @@
     <span>¿En qué te ayudamos?</span>
   </a>
 
-  <!-- ============ JAVASCRIPT (todo en este archivo) ============ -->
-  <script>
-  (function () {
-    /* ---- Carrusel principal (hero) ---- */
-    var track = document.querySelector('.hero-track');
-    var slides = track.children, dotsBox = document.querySelector('.hero-dots');
-    var current = 0, timer;
-    for (var d = 0; d < slides.length; d++) dotsBox.appendChild(document.createElement('span'));
-    var dots = dotsBox.children;
-    function goTo(n) { current = (n + slides.length) % slides.length; track.scrollTo({ left: current * track.clientWidth, behavior: 'smooth' }); }
-    function mark() {
-      var n = Math.round(track.scrollLeft / track.clientWidth);
-      for (var k = 0; k < dots.length; k++) dots[k].classList.toggle('on', k === n);
-      current = n;
-    }
-    track.addEventListener('scroll', mark); mark();
-    function play() { timer = setInterval(function () { goTo(current + 1); }, 6000); }
-    function stop() { clearInterval(timer); }
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      play();
-      ['mouseenter', 'touchstart', 'focusin'].forEach(function (ev) { track.addEventListener(ev, stop, { passive: true }); });
-    }
-
-    /* ---- Filtros del catálogo ---- */
-    var tabs = document.querySelectorAll('.tab'), cards = document.querySelectorAll('.card');
-    function filter(cat) {
-      tabs.forEach(function (t) { t.setAttribute('aria-selected', t.dataset.filter === cat ? 'true' : 'false'); });
-      cards.forEach(function (c) { c.hidden = !(cat === 'all' || c.dataset.cat === cat); });
-    }
-    tabs.forEach(function (t) { t.addEventListener('click', function () { filter(t.dataset.filter); }); });
-    document.querySelectorAll('[data-go]').forEach(function (a) { a.addEventListener('click', function () { filter(a.dataset.go); }); });
-
-    /* ---- Flechas en carruseles de producto con más de una foto ---- */
-    document.querySelectorAll('.slider').forEach(function (slider) {
-      window.addEventListener('load', function () {
-        if (slider.children.length < 2) return;
-        ['prev', 'next'].forEach(function (dir) {
-          var b = document.createElement('button');
-          b.type = 'button'; b.className = 'arrow arrow-' + dir;
-          b.setAttribute('aria-label', dir === 'prev' ? 'Foto anterior' : 'Foto siguiente');
-          b.textContent = dir === 'prev' ? '\u2039' : '\u203A';
-          b.addEventListener('click', function () { slider.scrollBy({ left: (dir === 'prev' ? -1 : 1) * slider.clientWidth, behavior: 'smooth' }); });
-          slider.parentElement.appendChild(b);
-        });
-      });
-    });
-
-    /* ---- Visor ampliado ---- */
-    var box = document.createElement('div');
-    box.className = 'lightbox'; box.hidden = true;
-    box.innerHTML = '<button type="button" class="lb-close" aria-label="Cerrar">&times;</button><button type="button" class="lb-nav lb-prev" aria-label="Foto anterior">&#8249;</button><img alt=""><button type="button" class="lb-nav lb-next" aria-label="Foto siguiente">&#8250;</button>';
-    document.body.appendChild(box);
-    var big = box.querySelector('img'), photos = [], i = 0;
-    function show(n) { i = (n + photos.length) % photos.length; big.src = photos[i].currentSrc || photos[i].src; big.alt = photos[i].alt; box.classList.toggle('single', photos.length < 2); }
-    function close() { box.hidden = true; document.body.classList.remove('lb-open'); }
-    document.addEventListener('click', function (e) {
-      var img = e.target.closest('.slider img');
-      if (img) { photos = Array.prototype.slice.call(img.parentElement.querySelectorAll('img')); show(photos.indexOf(img)); box.hidden = false; document.body.classList.add('lb-open'); return; }
-      if (box.hidden) return;
-      if (e.target.closest('.lb-prev')) show(i - 1);
-      else if (e.target.closest('.lb-next')) show(i + 1);
-      else if (e.target !== big) close();
-    });
-    document.addEventListener('keydown', function (e) {
-      if (box.hidden) return;
-      if (e.key === 'Escape') close();
-      if (e.key === 'ArrowLeft') show(i - 1);
-      if (e.key === 'ArrowRight') show(i + 1);
-    });
-  })();
-  </script>
+  <!-- ============ JAVASCRIPT (cada archivo hace una sola cosa) ============
+       main.js ............ portadas, flechas, filtros de "Compra tu favorito", visor de fotos
+       simulador.js ....... "Personaliza tu pulsera" (límites #5 = 30, #4 = 40, #3 = 60)
+       catalogo-datos.js .. NOMBRES y datos de los productos del catálogo (aquí se editan)
+       catalogo.js ........ arma el catálogo (no se edita) -->
+  <script src="js/main.js"></script>
+  <script src="js/simulador.js"></script>
+  <script src="js/catalogo-datos.js"></script>
+  <script src="js/catalogo.js"></script>
 
 </body>
 </html>

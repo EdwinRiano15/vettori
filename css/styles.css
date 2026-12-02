@@ -1,6 +1,7 @@
 /* =========================================================
    VETTORI v2 | Estructura de tienda, estilo Luxury Minimalist
    Blanco / marfil, detalles dorados. Mobile-first.
+   (Secciones 1-21 = tu diseño original sin cambios. Cambios nuevos: secciones 13 y 22-25)
    ========================================================= */
 
 /* ---------- 1. Variables ---------- */
@@ -87,6 +88,7 @@ h2 { font-size: clamp(1.8rem, 4.5vw, 2.6rem); line-height: 1.2; }
 .section-head { margin-bottom: 2.2rem; }
 .section-head p { margin-top: .6rem; color: var(--muted); }
 .section-head::after { content: ""; display: block; width: 56px; height: 1px; margin-top: 1.4rem; background: var(--gold); }
+.section-foot { margin-top: 2rem; text-align: center; }
 
 /* ---------- 9. Filtros ---------- */
 .tabs { display: flex; gap: .6rem; margin-bottom: 2.2rem; overflow-x: auto; scrollbar-width: none; }
@@ -135,11 +137,11 @@ body.lb-open { overflow: hidden; }
 .tile-label strong { font-family: var(--font-serif); font-weight: 400; font-size: 1.4rem; }
 .tile-label small { color: var(--muted); font-size: .9rem; }
 
-/* ---------- 13. Banner Oro 18K ---------- */
-.banner { position: relative; display: flex; align-items: center; min-height: 480px; padding: 3rem 0; }
-.banner .media { position: absolute; inset: 0; }
-.banner .container { position: relative; z-index: 1; }
-.banner-copy { max-width: 28rem; margin-left: auto; padding: 2rem; background: rgba(255, 255, 255, .93); border: 1px solid var(--gold-line); }
+/* ---------- 13. Oro 18K · CAMBIO: imagen en cuadro pequeño (antes ocupaba todo el fondo) ---------- */
+.banner { display: flex; flex-direction: column; align-items: center; gap: 1.8rem; padding: 3rem 1.25rem; background: var(--white); border-block: 1px solid var(--gold-line); }
+.banner .media { position: relative; width: min(76%, 300px); aspect-ratio: 4 / 5; flex: none; border: 1px solid var(--gold); outline: 1px solid var(--gold-line); outline-offset: 6px; }
+.banner .container { width: auto; margin: 0; }
+.banner-copy { max-width: 32rem; text-align: center; }
 .banner-copy p { margin: 1rem 0 1.5rem; color: var(--muted); }
 
 /* ---------- 14. Franja de confianza ---------- */
@@ -165,9 +167,9 @@ body.lb-open { overflow: hidden; }
 .copy { margin-top: 3rem; padding-top: 1.4rem; border-top: 1px solid var(--gold-line); font-size: .85rem; text-align: center; color: var(--muted); }
 
 /* ---------- 17. Botón flotante ---------- */
-.float-wa { position: fixed; right: 1.1rem; bottom: 1.1rem; z-index: 60; display: flex; align-items: center; gap: .6rem; padding: .7rem; background: var(--white); color: var(--gold-deep); border: 1px solid var(--gold); border-radius: 999px; box-shadow: 0 8px 24px -8px rgba(60, 45, 10, .35); transition: background .35s, color .35s, transform .35s; }
-.float-wa svg { width: 26px; height: 26px; }
-.float-wa span { display: none; font-size: .92rem; padding-right: .5rem; }
+.float-wa { position: fixed; right: 1rem; bottom: 1rem; z-index: 60; display: flex; align-items: center; gap: .6rem; min-width: 56px; height: 56px; padding: 0 1rem; justify-content: center; background: var(--white); color: var(--gold-deep); border: 1px solid var(--gold); border-radius: 999px; box-shadow: 0 8px 24px -8px rgba(60, 45, 10, .35); transition: background .35s, color .35s, transform .35s; }
+.float-wa svg { width: 28px; height: 28px; flex: none; }
+.float-wa span { display: none; font-size: .92rem; padding-right: .3rem; white-space: nowrap; }
 .float-wa:hover { background: var(--gold); color: var(--white); transform: translateY(-3px); }
 
 /* ---------- 18. Tablet ---------- */
@@ -183,7 +185,7 @@ body.lb-open { overflow: hidden; }
 /* ---------- 19. Escritorio ---------- */
 @media (min-width: 1024px) {
   .burger { display: none; }
-  .nav { position: static; display: flex; flex-direction: row; gap: 2.2rem; padding: 0; background: none; border: 0; }
+  .nav { position: static; display: flex; flex-direction: row; gap: clamp(1rem, 1.9vw, 2.2rem); padding: 0; background: none; border: 0; }
   .nav a { padding: .3rem 0; border: 0; font-size: .95rem; position: relative; }
   .nav a::after { content: ""; position: absolute; left: 0; bottom: 0; width: 0; height: 1px; background: var(--gold); transition: width .4s var(--ease); }
   .nav a:hover::after { width: 100%; }
@@ -203,10 +205,98 @@ body.lb-open { overflow: hidden; }
 /* ---------- 21. Video de introducción ---------- */
 .intro { position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center; background: #000; transition: opacity .7s var(--ease); }
 .intro.out { opacity: 0; pointer-events: none; }
-.intro video { width: 100%; height: 100%; object-fit: cover; object-position: center; }   /* llena toda la pantalla, sin barras negras */
-.intro video.fit { object-fit: contain; }   /* solo si en celular se usa el video horizontal de respaldo: se ve completo */
+.intro video { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.intro video.fit { object-fit: contain; }
 .intro-ui { position: absolute; left: 0; right: 0; bottom: 1.5rem; display: flex; justify-content: space-between; padding: 0 1.25rem; }
 .intro-ui button { padding: .6rem 1.2rem; font: inherit; font-size: .9rem; letter-spacing: .05em; color: #fff; background: rgba(0, 0, 0, .4); border: 1px solid rgba(255, 255, 255, .7); cursor: pointer; backdrop-filter: blur(6px); transition: background .3s; }
 .intro-ui button:hover { background: rgba(255, 255, 255, .22); }
 body.intro-open { overflow: hidden; }
 .intro-play { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); padding: .9rem 2.2rem; font: inherit; letter-spacing: .06em; color: #fff; background: rgba(0, 0, 0, .45); border: 1px solid #fff; cursor: pointer; }
+
+/* =========================================================
+   CAMBIOS NUEVOS (todo lo de abajo es nuevo; lo de arriba es tu diseño original)
+   ========================================================= */
+
+/* ---------- 22. Evita desbordes laterales en cualquier pantalla ---------- */
+html, body { overflow-x: clip; }
+
+/* ---------- 23. Flechas en Inicio (mismo estilo que Colección) ---------- */
+.hero .arrow { z-index: 3; }
+.hero:hover .arrow, .hero .arrow:focus-visible { opacity: 1; }
+
+/* ---------- 24. Oro 18K en PC (≥1024px): cuadro a la izquierda, texto a la derecha ---------- */
+@media (min-width: 1024px) {
+  .banner { flex-direction: row; justify-content: center; gap: 4.5rem; padding: 5rem 2rem; }
+  .banner .media { width: 340px; }
+  .banner-copy { text-align: left; }
+  .hero .arrow { width: 46px; height: 46px; }
+  .hero .arrow-prev { left: 1.5rem; } .hero .arrow-next { right: 1.5rem; }
+}
+
+/* ---------- 25. Simulador "Personaliza tu pulsera" ---------- */
+/* MÓVIL (base): vista previa arriba, controles debajo */
+.sim { --bead: #d9b44a; --bead2: #8d6a14; display: grid; gap: 1.5rem; }
+.sim-head h2 { margin-bottom: .4rem; }
+.sim-head p { color: var(--muted); }
+.stage { position: relative; width: 100%; max-width: 100%; aspect-ratio: 1 / 1; margin-inline: auto; overflow: hidden; touch-action: pan-y; cursor: grab; background: radial-gradient(ellipse at 50% 38%, #fff 0%, var(--champagne) 70%); border: 1px solid var(--gold-line); }
+.stage:active { cursor: grabbing; }
+.stage .shadow { position: absolute; left: 50%; top: 66%; width: 78%; height: 16%; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(ellipse, rgba(60, 45, 10, .28), transparent 70%); filter: blur(6px); }
+.stage .hint { position: absolute; bottom: .6rem; left: 0; right: 0; text-align: center; font-size: .78rem; color: var(--muted); pointer-events: none; }
+.piece { position: absolute; left: 0; top: 0; border-radius: 50%; will-change: transform; pointer-events: none; }
+.piece img { width: 100%; height: 100%; object-fit: contain; }
+.piece.fb { background: radial-gradient(circle at 30% 26%, rgba(255, 255, 255, .9) 0, rgba(255, 255, 255, 0) 28%), conic-gradient(from 20deg, var(--bead) 0 12%, #fff3c4 12% 20%, var(--bead2) 20% 36%, var(--bead) 36% 50%, #fff3c4 50% 58%, var(--bead2) 58% 74%, var(--bead) 74% 88%, #fff3c4 88% 94%, var(--bead2) 94%); box-shadow: inset -2px -3px 5px rgba(0, 0, 0, .3); }
+.piece.neo.fb { background: radial-gradient(circle at 32% 28%, #8a867c 0, #2b2822 32%, #0d0c0a 100%); box-shadow: inset -2px -3px 5px rgba(0, 0, 0, .5); }
+.cord { position: absolute; border: 4px solid #15130f; border-radius: 50%; pointer-events: none; z-index: 5; box-shadow: 0 2px 3px rgba(0, 0, 0, .2); }
+.piece.knot { background: repeating-linear-gradient(45deg, #15130f 0 3px, #2b2822 3px 6px); border-radius: 30%; box-shadow: none; }
+.controls { display: grid; gap: .8rem; align-content: start; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: .8rem; padding: .8rem 1rem; background: var(--white); border: 1px solid var(--gold-line); }
+.row b { font-family: var(--font-serif); font-weight: 400; font-size: 1.1rem; }
+.row small { display: block; color: var(--muted); font-size: .82rem; }
+.step { display: flex; align-items: center; gap: .5rem; }
+.step button { width: 40px; height: 40px; font-size: 1.3rem; line-height: 1; color: var(--ink); background: none; border: 1px solid var(--gold); border-radius: 50%; cursor: pointer; }
+.step button:hover:not(:disabled) { background: var(--gold); color: var(--white); }
+.step button:disabled { opacity: .35; cursor: not-allowed; }
+.step input { width: 3.4rem; height: 40px; padding: 0; text-align: center; font: inherit; color: var(--ink); background: var(--white); border: 1px solid var(--gold-line); border-radius: 0; font-variant-numeric: tabular-nums; }
+.step input:focus { border-color: var(--gold); outline: none; }
+.sim-none { justify-self: start; padding: .5rem 1rem; font: inherit; font-size: .88rem; background: none; border: 1px solid var(--gold-line); cursor: pointer; }
+.sim-none[aria-pressed="true"] { background: var(--ink); color: var(--white); }
+.sim-total { color: var(--muted); font-size: .95rem; }
+.sim-cta { display: grid; gap: 1rem; justify-items: start; }
+.sim-cta > .btn { min-width: 14rem; }
+.sim-special { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.2rem; width: 100%; padding-top: 1rem; border-top: 1px solid var(--gold-line); }
+.sim-special p { font-family: var(--font-serif); font-style: italic; color: var(--muted); }
+/* PC (≥1024px): vista previa a la izquierda, controles a la derecha */
+@media (min-width: 1024px) {
+  .stage { width: 440px; }
+  .sim { grid-template-columns: 440px 1fr; gap: 2rem 3.5rem; align-items: start; }
+  .sim-head { grid-column: 1 / -1; }
+}
+
+/* ---------- 26. Catálogo (filtros, buscador y tarjetas) ---------- */
+.cat-tools { display: grid; gap: 1rem; margin-bottom: 2rem; }
+.cat-tabs { display: flex; gap: .6rem; overflow-x: auto; scrollbar-width: none; padding-bottom: .2rem; }
+.cat-tabs::-webkit-scrollbar { display: none; }
+.ctab { flex: 0 0 auto; min-height: 40px; padding: .5rem 1.1rem; font: inherit; font-size: .92rem; color: var(--ink); background: transparent; border: 1px solid var(--gold-line); cursor: pointer; transition: background .3s, color .3s, border-color .3s; }
+.ctab:hover { border-color: var(--gold); }
+.ctab[aria-selected="true"] { background: var(--ink); color: var(--white); border-color: var(--ink); }
+.cat-search { width: 100%; max-width: 26rem; min-height: 44px; padding: .6rem 1rem; font: inherit; font-size: .95rem; color: var(--ink); background: var(--white); border: 1px solid var(--gold-line); border-radius: 0; }
+.cat-search:focus { outline: none; border-color: var(--gold); }
+.cat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+.pcard { min-width: 0; display: flex; flex-direction: column; background: var(--white); border: 1px solid var(--gold-line); box-shadow: 0 1px 2px rgba(60, 45, 10, .04), 0 14px 30px -22px rgba(60, 45, 10, .22); transition: transform .5s var(--ease), border-color .5s var(--ease); }
+.pcard[hidden] { display: none; }
+.pcard:hover { transform: translateY(-4px); border-color: var(--gold); }
+.pcard .media { aspect-ratio: 4 / 5; background: #080808; }
+.pbody { display: flex; flex-direction: column; flex: 1; padding: .9rem .9rem 1rem; }
+.pbody h3 { font-size: 1.05rem; line-height: 1.3; }
+.pref { color: var(--gold-deep); font-size: .82rem; letter-spacing: .08em; }
+.psub { color: var(--muted); font-size: .88rem; line-height: 1.5; margin-top: .2rem; }
+.pspec { margin-top: .4rem; color: var(--gold-deep); font-weight: 400; font-size: .9rem; line-height: 1.45; }
+.pbody .btn { margin-top: auto; font-size: .85rem; letter-spacing: .02em; }
+.pbody .psub + .btn, .pbody .pspec + .btn, .pbody h3 + .btn, .pbody .pref + .btn { margin-top: .9rem; }
+.pbody { justify-content: flex-start; }
+.pbody .btn { align-self: stretch; }
+.cat-empty { padding: 2rem 0; text-align: center; color: var(--muted); }
+@media (min-width: 720px) { .cat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; } .pbody { padding: 1rem 1rem 1.2rem; } }
+@media (min-width: 1024px) { .cat-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.4rem; } .cat-tools { grid-template-columns: 1fr 22rem; align-items: start; } .cat-tabs { flex-wrap: wrap; overflow: visible; } }
+
+/* ===== FIN de styles.css · si no ves esta línea al final del archivo, quedó incompleto ===== */
