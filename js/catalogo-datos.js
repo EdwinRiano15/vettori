@@ -30,7 +30,6 @@ window.VETTORI_CATALOGO = (function () {
     ["tejidas", "Herraje Tous", "Balín liso N.º 08", 11],
     ["tejidas", "Neopreno rosa", "Balín N.º 06", 12],
     ["tejidas", "Rojo y negro", "Balín liso N.º 04", 14],
-    ["tejidas", "Tejida roja siete carriles", "Balín diamantado", 85],
     ["tejidas", "Neopreno y oro", "Balín N.º 06", 15],
     ["tejidas", "Neopreno de colores", "", 16],
     ["tejidas", "Olivas de seda", "", 17],
